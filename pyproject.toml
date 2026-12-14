@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windows-theme-studio"
+version = "0.1.0"
+description = "Open, safe, cross-platform toolkit for authoring Windows 11 theme packs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["Pillow>=10.0", "jsonschema>=4.21"]
+
+[project.scripts]
+theme-studio = "theme_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

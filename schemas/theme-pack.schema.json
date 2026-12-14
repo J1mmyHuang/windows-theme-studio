@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://windows-theme-studio.dev/schema/theme-pack-1.json",
+  "title": "Windows Theme Studio Theme Pack",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "author": {"type": "string", "maxLength": 120},
+    "license": {"type": "string", "maxLength": 200},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
+    "palette": {"type": "array", "items": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}, "maxItems": 32},
+    "input_method": {"$ref": "#/$defs/input_method"},
+    "windows": {"$ref": "#/$defs/windows"}
+  },
+  "$defs": {
+    "asset": {
+      "type": "object", "required": ["path", "kind"], "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"},
+        "kind": {"enum": ["wallpaper", "icon", "cursor", "font", "sound", "input_method", "other"]},
+        "hotspot": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}], "items": false}
+      }
+    },
+    "input_method": {"type": "object", "required": ["format", "directory"], "additionalProperties": false, "properties": {"format": {"const": "ssf"}, "directory": {"type": "string"}}},
+    "windows": {"type": "object", "additionalProperties": false, "properties": {"desktop_color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}, "wallpaper": {"type": "string"}, "slideshow": {"type": "boolean"}}}
+  }
+}
